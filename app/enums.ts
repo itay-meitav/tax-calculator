@@ -1,4 +1,9 @@
 
+export const SITE_URL = "https://tax-calculator-2026.vercel.app";
+
+// Shown on the page. Change it only after re-checking the figures below against the official sources.
+export const TAX_DATA_CHECKED = "27.12.2026";
+
 export type TaxYear = {
     taxBrackets: { upperLimit: number, rate: number }[];
     creditsValue: number;

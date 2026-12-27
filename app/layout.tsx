@@ -3,6 +3,7 @@ import { Rubik } from "next/font/google";
 import "./globals.scss";
 import Script from "next/script";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import { SITE_URL } from "./enums";
 
 const rubik = Rubik({ 
   subsets: ["hebrew", "latin"],
@@ -16,15 +17,13 @@ export const viewport: Viewport = {
   themeColor: "#0d9488",
 };
 
-const SITE_URL = "https://tax-calculator-2026.vercel.app";
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "מחשבון הפרשי מס 2023 - 2026 | נקודות זיכוי מילואים לוחם",
+    default: "מחשבון מס הכנסה 2026 | מדרגות מס ונקודות זיכוי מילואים",
     template: "%s | מחשבון הפרשי מס",
   },
-  description: "השוו את המס שלכם בין השנים 2023-2026 וגלו כמה תשלמו פחות. מחשבון הפרשי מס עם נקודות זיכוי למשרתי מילואים לוחמים לפי תיקון 283 לפקודת מס הכנסה.",
+  description: "חשבו כמה מס הכנסה תשלמו ב-2026 לפי מדרגות המס המעודכנות, השוו לשנים 2023-2025, ובדקו כמה נקודות זיכוי מגיעות ללוחמי מילואים לפי תיקון 283.",
   keywords: ["מחשבון מס", "מס הכנסה", "מדרגות מס", "נקודות זיכוי", "חישוב מס 2026", "הפרשי מס", "מס ישראל", "מילואים לוחם", "זיכוי מילואים", "תיקון 283", "מחשבון מס הכנסה", "חישוב מס 2025"],
   authors: [{ name: "Itay Meitav", url: "https://www.linkedin.com/in/itay-meitav/" }],
   creator: "Itay Meitav",
@@ -92,8 +91,7 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  verification: {
-  },
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
   category: 'finance',
 };
 
@@ -103,8 +101,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="he" dir="rtl">
+    <html lang="he" dir="rtl" suppressHydrationWarning>
       <head>
+        {/* Runs before first paint, so dark mode does not flash light */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.classList.add('theme-'+t)}catch(e){}`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -114,7 +118,7 @@ export default function RootLayout({
               "name": "מחשבון הפרשי מס 2023 - 2026",
               "alternateName": "מחשבון מס הכנסה ישראל",
               "description": "מחשבון לחישוב הפרשי מס הכנסה בין השנים 2023-2026 עם נקודות זיכוי למשרתי מילואים לוחמים לפי תיקון 283",
-              "url": "https://tax-calculator-2026.vercel.app/",
+              "url": SITE_URL,
               "applicationCategory": "FinanceApplication",
               "operatingSystem": "Any",
               "browserRequirements": "Requires JavaScript",
@@ -144,6 +148,7 @@ export default function RootLayout({
             {children}
           </ThemeProvider>
         </body>
+      {process.env.gaId && <>
       <Script src={`https://www.googletagmanager.com/gtag/js?id=${process.env.gaId!}`} strategy='afterInteractive' />
       <Script id='google-analytics' strategy='afterInteractive'>{`
         window.dataLayer = window.dataLayer || [];
@@ -151,6 +156,7 @@ export default function RootLayout({
         gtag('js', new Date());
         gtag('config', '${process.env.gaId!}');
       `}</Script>
+      </>}
       <Script 
         src="https://cdn.jsdelivr.net/npm/sienna-accessibility@latest/dist/sienna-accessibility.umd.js" 
         strategy="lazyOnload"

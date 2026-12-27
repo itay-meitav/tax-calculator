@@ -1,0 +1,59 @@
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 7rem;
+  color: #134e4a;
+  line-height: 1.7;
+
+  h1 {
+    font-size: clamp(1.75rem, 6vw, 2.5rem);
+    line-height: 1.2;
+    margin: 1.5rem 0 0.5rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+    margin: 3rem 0 0.75rem;
+  }
+
+  h3 {
+    font-size: 1.05rem;
+    margin: 1.5rem 0 0.25rem;
+  }
+
+  section {
+    scroll-margin-top: 1rem;
+  }
+
+  section a {
+    text-decoration: underline;
+  }
+}
+
+.updated {
+  font-size: 0.9rem;
+  color: #0f766e;
+}
+
+.back {
+  display: inline-block;
+  padding: 0.5rem 0;
+  font-weight: 600;
+  color: #0f766e;
+  text-decoration: underline;
+
+  section + & {
+    margin-top: 2rem;
+  }
+}
+
+:global(.theme-dark) {
+  .page {
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .updated,
+  .back {
+    color: #5eead4;
+  }
+}

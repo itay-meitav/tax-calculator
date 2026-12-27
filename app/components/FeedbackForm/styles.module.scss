@@ -46,7 +46,7 @@ $text-light: #5b8282;
   justify-content: center;
   cursor: pointer;
   color: $text-medium;
-  transition: all 0.2s ease;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   
   &:hover {
     background: rgba(0, 0, 0, 0.1);
@@ -101,7 +101,7 @@ $text-light: #5b8282;
   cursor: pointer;
   font-size: 0.85rem;
   color: $text-medium;
-  transition: all 0.2s ease;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   
   &:hover {
     border-color: $primary;
@@ -141,7 +141,7 @@ $text-light: #5b8282;
     font-family: inherit;
     background: rgba(255, 255, 255, 0.8);
     color: $text-dark;
-    transition: all 0.2s ease;
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     resize: vertical;
     
     &::placeholder {
@@ -157,6 +157,16 @@ $text-light: #5b8282;
   
   textarea {
     min-height: 100px;
+  }
+}
+
+.privacyNote {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: $text-light;
+
+  a {
+    text-decoration: underline;
   }
 }
 
@@ -188,7 +198,7 @@ $text-light: #5b8282;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   
   &:hover:not(:disabled) {
     transform: translateY(-2px);
@@ -300,7 +310,8 @@ $text-light: #5b8282;
     }
   }
   
-  .charCount {
+  .charCount,
+  .privacyNote {
     color: rgba(255, 255, 255, 0.4);
   }
   

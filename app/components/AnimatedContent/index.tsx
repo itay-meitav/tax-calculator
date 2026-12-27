@@ -3,6 +3,8 @@
 import { useRef, ReactNode, CSSProperties } from 'react';
 import { motion, useInView, Variants, Transition } from 'framer-motion';
 
+export const SMOOTH_EASE = [0.22, 1, 0.36, 1];
+
 type Direction = 'vertical' | 'horizontal';
 type EaseType = 
   | 'linear' 
@@ -38,15 +40,15 @@ interface AnimatedContentProps {
 
 export default function AnimatedContent({
   children,
-  distance = 50,
+  distance = 20,
   direction = 'vertical',
   reverse = false,
-  duration = 0.6,
-  ease = 'easeOut',
+  duration = 0.7,
+  ease = SMOOTH_EASE,
   initialOpacity = 0,
   animateOpacity = true,
   scale = 1,
-  threshold = 0.2,
+  threshold = 0.1,
   delay = 0,
   staggerChildren = 0,
   className = '',

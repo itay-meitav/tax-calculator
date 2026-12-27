@@ -3,17 +3,18 @@
 import { sendGAEvent } from '@next/third-parties/google'
 import styles from "./page.module.scss";
 import JSConfetti from "js-confetti";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, MotionConfig } from "framer-motion";
 import CountUp from 'react-countup';
 import { AiOutlineClose, AiOutlineQuestionCircle } from "react-icons/ai";
 import { useEffect, useRef, useState } from "react";
-import AnimatedContent from "./components/AnimatedContent";
-import { TAXES_2026, calculateReservistPoints, MAX_RESERVIST_POINTS } from './enums'
+import AnimatedContent, { SMOOTH_EASE } from "./components/AnimatedContent";
+import { TAXES_2026, TAX_DATA_CHECKED, calculateReservistPoints } from './enums'
 import { calculateTax, google, parseNumber, parseUpperLimit } from "./functions";
 import Footer from "./components/Footer";
 import Navbar from "./components/Navbar";
 import FeedbackButton from "./components/FeedbackButton";
 import Image from "next/image";
+import Link from "next/link";
 
 const initialCalculationState = {
   monthlyTax2023: 0,
@@ -55,7 +56,7 @@ export default function Home() {
   }, []);
 
   const triggerConfetti = () => {
-    if (confettiRef.current) {
+    if (confettiRef.current && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       confettiRef.current.addConfetti({
         emojis: ['🎉', '🎊', '💰', '💵', '🤑'],
         emojiSize: 50,
@@ -65,6 +66,7 @@ export default function Home() {
   };
 
   return (
+    <MotionConfig reducedMotion="user" transition={{ duration: 0.4, ease: SMOOTH_EASE }}>
     <div className={styles.container}>
       <Navbar />
       
@@ -84,27 +86,20 @@ export default function Home() {
             onClick={() => setPopup(false)}
           >
             <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              transition={{ type: "spring", damping: 25, stiffness: 300 }}
+              initial={{ y: 24, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: 12, opacity: 0, transition: { duration: 0.2 } }}
               className={styles.modal}
               onClick={(e) => e.stopPropagation()}
             >
-              <motion.button
+              <button
                 className={styles.closeButton}
                 onClick={() => setPopup(false)}
-                whileHover={{ scale: 1.1, rotate: 90 }}
-                whileTap={{ scale: 0.9 }}
+                aria-label="סגירה"
               >
                 <AiOutlineClose size={20} />
-              </motion.button>
-              <motion.div
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.4, delay: 0.1 }}
-                className={styles.modalText}
-              >
+              </button>
+              <div className={styles.modalText}>
                 <h3>איך ביצענו את החישוב ל-2026?</h3>
                 <div className={styles.modalContent}>
                   <p>
@@ -125,13 +120,8 @@ export default function Home() {
                     מס שנתי: <span className={styles.highlight}>{parseNumber(calculation.annualTax2026)}</span>
                   </p>
                 </div>
-              </motion.div>
-              <motion.div
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.4, delay: 0.2 }}
-                className={styles.tableWrapper}
-              >
+              </div>
+              <div className={styles.tableWrapper}>
                 <table className={styles.gridTable}>
                   <thead>
                     <tr>
@@ -190,7 +180,7 @@ export default function Home() {
                     </tr>
                   </tbody>
                 </table>
-              </motion.div>
+              </div>
             </motion.div>
           </motion.div>
         )}
@@ -199,20 +189,20 @@ export default function Home() {
       <main className={styles.main} ref={calculatorRef} id="calculator">
         <motion.div 
           className={styles.heroSection}
-          initial={{ opacity: 0, y: -20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.7, ease: SMOOTH_EASE }}
         >
-          <span className={styles.badge}>2023-2026</span>
           <h1>מחשבון הפרשי מס</h1>
-          <p className={styles.subtitle}>השוו את המס שלכם בין השנים וגלו כמה תשלמו פחות</p>
+          <p className={styles.subtitle}>השוו את המס שלכם בין 2023 ל-2026 וגלו כמה תשלמו פחות</p>
+          <p className={styles.smallNote}>הנתונים נבדקו לאחרונה ב-{TAX_DATA_CHECKED}</p>
         </motion.div>
 
         <motion.form
           className={styles.formSection}
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          transition={{ duration: 0.7, delay: 0.1, ease: SMOOTH_EASE }}
           onSubmit={(e) => {
             e.preventDefault();
 
@@ -224,7 +214,8 @@ export default function Home() {
             setCalculation(calculated);
 
             if (calculation.monthlyTax2026 !== prevCalculation.monthlyTax2026) {
-              google.event({ action: 'calculate', data: { income, reservistDays: reservistDaysValue } });
+              // Never send the salary or reserve days: the privacy policy (/terms) promises they stay in the browser.
+              google.event({ action: 'calculate', data: {} });
             }
 
             setIsSet(true);
@@ -274,6 +265,7 @@ export default function Home() {
                   min={0}
                 />
               </div>
+              <span className={styles.smallNote}>תושב ישראל: 2.25, תושבת ישראל: 2.75</span>
             </div>
             
             <div className={styles.reservistSection}>
@@ -296,9 +288,11 @@ export default function Home() {
                 </button>
               </div>
               
+              <AnimatePresence initial={false}>
               {isReservist && (
                 <motion.div
                   className={styles.inputGroup}
+                  style={{ overflow: 'hidden' }}
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: 'auto' }}
                   exit={{ opacity: 0, height: 0 }}
@@ -323,39 +317,34 @@ export default function Home() {
                       ? `זכאות: ${calculateReservistPoints(parseInt(reservistDays) || 0)} נקודות (${parseNumber(calculateReservistPoints(parseInt(reservistDays) || 0) * 242 * 12).replace(' שקלים', '')}₪ בשנה)`
                       : 'מינימום 30 ימים לזכאות'}
                   </span>
+                  <span className={styles.smallNote}>לשנת המס 2027 הזינו את ימי המילואים של 2026, לפי אותן מדרגות.</span>
                 </motion.div>
               )}
+              </AnimatePresence>
             </div>
             
-            <motion.button 
-              type="submit"
-              whileHover={{ scale: 1.02, boxShadow: "0 12px 32px rgba(13, 148, 136, 0.35)" }}
-              whileTap={{ scale: 0.98 }}
-            >
+            <button type="submit">
               <span>חשב עכשיו</span>
-            </motion.button>
+            </button>
           </div>
         </motion.form>
 
         <AnimatePresence>
-          {isSet && !popup && (
+          {isSet && (
             <motion.div
               className={styles.taxInfo}
               ref={resultsRef}
-              initial={{ opacity: 0, y: 40, scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 20, scale: 0.95 }}
-              transition={{ type: "spring", damping: 25, stiffness: 200 }}
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: SMOOTH_EASE }}
             >
-              <motion.button
+              <button
                 className={styles.infoButton}
                 onClick={() => setPopup(true)}
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
                 aria-label="מידע נוסף"
               >
                 <AiOutlineQuestionCircle size={22} />
-              </motion.button>
+              </button>
 
               <div className={styles.differenceSection}>
                 <h2>החיסכון שלכם ב-2026 לעומת 2023</h2>
@@ -478,6 +467,9 @@ export default function Home() {
                   </div>
                 </div>
               </div>
+              <p className={styles.resultNote}>
+                אומדן של מס הכנסה בלבד, ללא ביטוח לאומי ומס בריאות. אינו ייעוץ מס. <Link href="/terms">לתנאים המלאים</Link>
+              </p>
             </motion.div>
           )}
         </AnimatePresence>
@@ -485,14 +477,14 @@ export default function Home() {
 
       <section className={styles.reservistInfoSection} ref={reservistInfoRef} id="reservist-info">
         <div className={styles.sectionContainer}>
-          <AnimatedContent distance={30} duration={0.5}>
+          <AnimatedContent>
             <div className={styles.sectionHeader}>
               <h2>נקודות זיכוי למשרתי מילואים לוחמים</h2>
             </div>
           </AnimatedContent>
           
           <div className={styles.infoCards}>
-            <AnimatedContent distance={40} delay={0.1} style={{ flex: 1, display: 'flex' }}>
+            <AnimatedContent delay={0.1} style={{ flex: 1, display: 'flex' }}>
               <div className={styles.infoCard}>
                 <div className={styles.cardHeader}>
                   <span className={styles.newBadge}>בתוקף!</span>
@@ -506,13 +498,13 @@ export default function Home() {
               </div>
             </AnimatedContent>
 
-            <AnimatedContent distance={40} delay={0.2} style={{ flex: 1, display: 'flex' }}>
+            <AnimatedContent delay={0.2} style={{ flex: 1, display: 'flex' }}>
               <div className={styles.infoCard}>
                 <h3>מי זכאי?</h3>
                 <ul className={styles.eligibilityList}>
                   <li>
                     <span className={styles.bulletIcon}>•</span>
-                    משרתי מילואים <strong>לוחמים</strong> (״מערך מזכה״ בלשון צה״ל)
+                    משרתי מילואים <strong>לוחמים</strong> (״מערך מזכה״ בלשון צה״ל, במדרגי פעילות א׳+, א׳ ו-ב׳)
                   </li>
                   <li>
                     <span className={styles.bulletIcon}>•</span>
@@ -531,7 +523,7 @@ export default function Home() {
             </AnimatedContent>
           </div>
 
-          <AnimatedContent distance={50} delay={0.1}>
+          <AnimatedContent delay={0.1}>
             <div className={styles.pointsTableSection}>
               <h3>טבלת נקודות זיכוי (2026-2027)</h3>
               <div className={styles.tableContainer}>
@@ -566,7 +558,7 @@ export default function Home() {
           </AnimatedContent>
 
           <div className={styles.howToSection}>
-            <AnimatedContent distance={40} delay={0.1} style={{ flex: 1, display: 'flex' }}>
+            <AnimatedContent delay={0.1} style={{ flex: 1, display: 'flex' }}>
               <div className={styles.howToCard}>
                 <h3>איך לממש את הזיכוי?</h3>
                 <div className={styles.howToSteps}>
@@ -574,7 +566,7 @@ export default function Home() {
                     <span className={styles.stepNumber}>1</span>
                     <div>
                       <strong>שכירים</strong>
-                      <p>לסמן בטופס 101 כי מדובר במשרת מילואים לוחם + להגיש למעסיק את טופס ״נקודות זיכוי לשנת 2025״</p>
+                      <p>לסמן בטופס 101 (חלק ח׳, סעיף 16) כי מדובר במשרת מילואים לוחם + להגיש למעסיק את טופס ״נקודות זיכוי לשנת 2025״</p>
                     </div>
                   </div>
                   <div className={styles.step}>
@@ -602,7 +594,7 @@ export default function Home() {
               </div>
             </AnimatedContent>
 
-            <AnimatedContent distance={40} delay={0.2} style={{ flex: 1, display: 'flex' }}>
+            <AnimatedContent delay={0.2} style={{ flex: 1, display: 'flex' }}>
               <div className={styles.howToCard}>
                 <h3>איך להנפיק אישור?</h3>
                 <div className={styles.certificateSteps}>
@@ -619,7 +611,7 @@ export default function Home() {
             </AnimatedContent>
           </div>
 
-          <AnimatedContent distance={30} delay={0.1}>
+          <AnimatedContent delay={0.1}>
             <div className={styles.warningBanner}>
               <span className={styles.warningEmoji}>⚠️</span>
               <div>
@@ -629,7 +621,7 @@ export default function Home() {
             </div>
           </AnimatedContent>
 
-          <AnimatedContent distance={30} delay={0.15}>
+          <AnimatedContent delay={0.15}>
             <div className={styles.warningBanner}>
               <span className={styles.warningEmoji}>💡</span>
               <div>
@@ -639,15 +631,18 @@ export default function Home() {
             </div>
           </AnimatedContent>
 
-          <AnimatedContent distance={40} delay={0.1}>
+          <AnimatedContent delay={0.1}>
             <div className={styles.linksSection} id="useful-links">
               <h4>קישורים שימושיים:</h4>
               <div className={styles.linksGrid}>
                 <a href="https://go.idf.il/n0d8d9w4u3" target="_blank" rel="noopener noreferrer" className={styles.linkCard}>
                   הנפקת אישור נקודות זיכוי - אזור אישי
                 </a>
-                <a href="https://go.idf.il/i1b8z7c5w2" target="_blank" rel="noopener noreferrer" className={styles.linkCard}>
+                <a href="https://www.miluim.idf.il/articles-list/חיילי-מילואים-במערך-מזכה-הטבה-במס-בדרך-אליכם/" target="_blank" rel="noopener noreferrer" className={styles.linkCard}>
                   תנאי זכאות ופרטים נוספים - אתר המילואים
+                </a>
+                <a href="https://www.gov.il/he/pages/warrior-credit-points" target="_blank" rel="noopener noreferrer" className={styles.linkCard}>
+                  מדריך נקודות זיכוי ללוחמים - רשות המסים
                 </a>
                 <a href="https://www.gov.il/BlobFolder/dynamiccollectorresultitem/employers-info161225-1/he/IncomeTax_employers-info161225-1.pdf" target="_blank" rel="noopener noreferrer" className={styles.linkCard}>
                   טופס לדוגמה וחוזר למעסיקים
@@ -669,11 +664,11 @@ export default function Home() {
           </AnimatedContent>
 
           <div className={styles.schemeSection} id="credit-scheme">
-            <AnimatedContent distance={30}>
+            <AnimatedContent>
               <h3>מדרגות נקודות הזיכוי</h3>
             </AnimatedContent>
             
-            <AnimatedContent distance={40} delay={0.1}>
+            <AnimatedContent delay={0.1}>
               <div className={styles.schemeImageWrapper}>
                 <Image 
                   src="/reservist-credit-scheme.jpg" 
@@ -686,7 +681,7 @@ export default function Home() {
             </AnimatedContent>
 
             <div className={styles.schemeDetails}>
-              <AnimatedContent distance={40} delay={0.15}>
+              <AnimatedContent delay={0.15}>
                 <div className={styles.schemeCard}>
                   <h4>שנת 2026 - על בסיס שירות 2025</h4>
                   <p>הזכאות מחושבת לפי מספר ימי שירות המילואים כלוחם שנעשו בשנת 2025 (צו שגרה או צו 8):</p>
@@ -699,7 +694,7 @@ export default function Home() {
                 </div>
               </AnimatedContent>
 
-              <AnimatedContent distance={40} delay={0.2}>
+              <AnimatedContent delay={0.2}>
                 <div className={styles.schemeCard}>
                   <h4>תחולה החל משנת 2028</h4>
                   <p>החל משנת 2028, תהיה חלוקה ל-2 מדרגות בלבד:</p>
@@ -710,7 +705,7 @@ export default function Home() {
                 </div>
               </AnimatedContent>
 
-              <AnimatedContent distance={30} delay={0.25}>
+              <AnimatedContent delay={0.25}>
                 <div className={styles.schemeNote}>
                   <strong>ההטבה מוגבלת לעד 4 נקודות זיכוי בסך הכל. נקודות הזיכוי אינן נצברות משנה לשנה!</strong>
                 </div>
@@ -719,7 +714,7 @@ export default function Home() {
           </div>
 
           <div className={styles.taxDataSection} id="tax-data">
-            <AnimatedContent distance={30}>
+            <AnimatedContent>
               <h3>נתוני מס לפי שנים</h3>
               <p className={styles.taxDataIntro}>
                 הטבלה הבאה מציגה את מדרגות המס ושווי נקודת זיכוי בהם משתמש המחשבון:
@@ -727,7 +722,7 @@ export default function Home() {
             </AnimatedContent>
             
             <div className={styles.taxDataTables}>
-              <AnimatedContent distance={40} delay={0.1}>
+              <AnimatedContent delay={0.1}>
                 <div className={styles.taxDataCard}>
                   <h4>שווי נקודת זיכוי</h4>
                   <table className={styles.comparisonTable}>
@@ -754,7 +749,7 @@ export default function Home() {
                 </div>
               </AnimatedContent>
 
-              <AnimatedContent distance={40} delay={0.2}>
+              <AnimatedContent delay={0.2}>
                 <div className={styles.taxDataCard}>
                   <h4>מדרגות מס (₪ לחודש)</h4>
                   <table className={styles.comparisonTable}>
@@ -820,7 +815,7 @@ export default function Home() {
                 </div>
               </AnimatedContent>
 
-              <AnimatedContent distance={40} delay={0.3}>
+              <AnimatedContent delay={0.3}>
                 <div className={styles.taxDataCard}>
                   <h4>הבדלים עיקריים</h4>
                   <ul className={styles.differencesList}>
@@ -836,6 +831,9 @@ export default function Home() {
                     <li>
                       <strong>2026:</strong> תוספת נקודות זיכוי למשרתי מילואים לוחמים (החלטת ממשלה 3004)
                     </li>
+                    <li>
+                      <strong>2026 = 2027:</strong> לפי החוק הקיים, המדרגות ושווי נקודת הזיכוי לא יעודכנו גם ב-2027
+                    </li>
                   </ul>
                 </div>
               </AnimatedContent>
@@ -847,5 +845,6 @@ export default function Home() {
       <Footer />
       <FeedbackButton />
     </div>
+    </MotionConfig>
   );
 }

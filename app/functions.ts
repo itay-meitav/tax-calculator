@@ -79,7 +79,7 @@ function calculateTaxForBracket({ taxBrackets, creditsValue }: TaxYear, income: 
 export const google = {
     event: async ({ action, data }: { action: string, data: object }) => {
         if (typeof window !== 'undefined') {
-            window.gtag('event', action, { ...data });
+            window.gtag?.('event', action, { ...data });
         }
     },
 };

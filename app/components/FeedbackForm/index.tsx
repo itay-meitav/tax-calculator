@@ -84,10 +84,9 @@ export default function FeedbackForm({ isOpen, onClose }: FeedbackFormProps) {
           <motion.div
             className={styles.modal}
             data-modal="true"
-            initial={{ scale: 0.9, opacity: 0, y: 20 }}
-            animate={{ scale: 1, opacity: 1, y: 0 }}
-            exit={{ scale: 0.9, opacity: 0, y: 20 }}
-            transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 12, transition: { duration: 0.2 } }}
             onClick={(e) => e.stopPropagation()}
           >
             <button className={styles.closeButton} onClick={onClose}>
@@ -148,6 +147,9 @@ export default function FeedbackForm({ isOpen, onClose }: FeedbackFormProps) {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="לקבלת מענה"
                   />
+                  <span className={styles.privacyNote}>
+                    נשתמש בפרטים רק כדי לטפל בפנייה. אין חובה למסור אימייל. <a href="/terms#privacy" target="_blank">מדיניות פרטיות</a>
+                  </span>
                 </div>
 
                 {error && <p className={styles.error}>{error}</p>}

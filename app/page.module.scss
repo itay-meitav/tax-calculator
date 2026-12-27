@@ -38,6 +38,7 @@ $text-light: #5b8282;
   border-radius: 50%;
   filter: blur(80px);
   opacity: 0.6;
+  will-change: transform;
 }
 
 .bgCircle1 {
@@ -100,23 +101,20 @@ $text-light: #5b8282;
   gap: 1rem;
 }
 
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.6rem 1.25rem;
-  background: linear-gradient(135deg, $primary 0%, $primary-dark 100%);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 9999px;
-  color: white;
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  box-shadow: 0 4px 20px $accent-glow, inset 0 1px 0 rgba(255,255,255,0.2);
-  
-  @media (max-width: 480px) {
-    padding: 0.45rem 1rem;
-    font-size: 0.8rem;
+.smallNote {
+  margin: 0;
+  font-size: 0.85rem;
+  color: $text-medium;
+}
+
+.resultNote {
+  margin: 1.5rem 0 0;
+  font-size: 0.8rem;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.75);
+
+  a {
+    text-decoration: underline;
   }
 }
 
@@ -150,8 +148,6 @@ $text-light: #5b8282;
 
 .formCard {
   background: $glass-bg;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
   border: 1px solid $glass-border;
   border-radius: 24px;
   padding: 2rem;
@@ -159,7 +155,7 @@ $text-light: #5b8282;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  transition: all 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 
   &:hover {
     border-color: $glass-border-hover;
@@ -200,11 +196,10 @@ $text-light: #5b8282;
   font-weight: 500;
   color: $text-dark;
   background: rgba(255, 255, 255, 0.5);
-  backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.6);
   border-radius: 14px;
   outline: none;
-  transition: all 0.25s ease;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   direction: ltr;
   text-align: right;
 
@@ -252,7 +247,7 @@ $text-light: #5b8282;
   box-shadow: 
     0 8px 32px $accent-glow,
     inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  transition: all 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   margin-top: 0.5rem;
   overflow: hidden;
 
@@ -288,7 +283,7 @@ $text-light: #5b8282;
   background: linear-gradient(135deg, rgba(13, 148, 136, 0.08) 0%, rgba(20, 184, 166, 0.05) 100%);
   border: 1px solid rgba(13, 148, 136, 0.15);
   border-radius: 16px;
-  transition: all 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .checkboxGroup {
@@ -336,7 +331,7 @@ $text-light: #5b8282;
   border-radius: 8px;
   color: $primary;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   flex-shrink: 0;
 
   &:hover {
@@ -490,18 +485,18 @@ $text-light: #5b8282;
   align-items: center;
   justify-content: center;
   background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 12px;
   color: rgba(255, 255, 255, 0.7);
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   z-index: 2;
 
   &:hover {
     background: rgba(255, 255, 255, 0.15);
     border-color: rgba(255, 255, 255, 0.25);
     color: white;
+    transform: scale(1.06);
   }
 }
 
@@ -534,7 +529,6 @@ $text-light: #5b8282;
   gap: 0.35rem;
   padding: 1.25rem 2rem;
   background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 16px;
   width: 150px;
@@ -577,7 +571,6 @@ $text-light: #5b8282;
   flex: 0 0 auto;
   width: 180px;
   background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 16px;
   padding: 1.25rem;
@@ -652,7 +645,6 @@ $text-light: #5b8282;
   width: 44px;
   height: 44px;
   background: rgba(94, 234, 212, 0.15);
-  backdrop-filter: blur(8px);
   border: 1px solid rgba(94, 234, 212, 0.25);
   border-radius: 50%;
   color: #5eead4;
@@ -676,7 +668,7 @@ $text-light: #5b8282;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   
   &:hover {
     background: rgba(255, 255, 255, 0.12);
@@ -755,12 +747,11 @@ $text-light: #5b8282;
   align-items: center;
   justify-content: center;
   background: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.8);
   border-radius: 12px;
   color: $text-light;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   z-index: 10;
 
   &:hover {
@@ -806,7 +797,6 @@ $text-light: #5b8282;
 
 .actionsList {
   background: rgba(255, 255, 255, 0.5);
-  backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.6);
   border-radius: 14px;
   padding: 1rem 1.25rem;
@@ -947,7 +937,7 @@ $text-light: #5b8282;
   text-align: right;
   border-radius: 8px;
   z-index: 10000;
-  transition: all 0.2s ease;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
   
   &::before {
@@ -1040,8 +1030,6 @@ $text-light: #5b8282;
   flex: 1;
   width: 100%;
   background: $glass-bg;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
   border: 1px solid $glass-border;
   border-radius: 20px;
   padding: 1.75rem;
@@ -1168,8 +1156,6 @@ $text-light: #5b8282;
 
 .pointsTableSection {
   background: $glass-bg;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
   border: 1px solid $glass-border;
   border-radius: 20px;
   padding: 2rem;
@@ -1280,8 +1266,6 @@ $text-light: #5b8282;
   flex: 1;
   width: 100%;
   background: $glass-bg;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
   border: 1px solid $glass-border;
   border-radius: 20px;
   padding: 1.75rem;
@@ -1424,7 +1408,6 @@ $text-light: #5b8282;
 
 .schemeSection {
   background: $glass-bg;
-  backdrop-filter: blur(16px);
   border: 1px solid $glass-border;
   border-radius: 20px;
   padding: 2rem;
@@ -1553,8 +1536,6 @@ $text-light: #5b8282;
 
 .taxDataCard {
   background: $glass-bg;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border: 1px solid $glass-border;
   border-radius: 16px;
   padding: 1.5rem;
@@ -1661,14 +1642,13 @@ $text-light: #5b8282;
   gap: 0.5rem;
   padding: 0.875rem 1.25rem;
   background: $glass-bg;
-  backdrop-filter: blur(12px);
   border: 1px solid $glass-border;
   border-radius: 12px;
   color: $text-dark;
   font-size: 0.9rem;
   font-weight: 500;
   text-decoration: none;
-  transition: all 0.25s ease;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
   
   &:hover {
@@ -1684,6 +1664,10 @@ $text-light: #5b8282;
 }
 
 :global(.theme-dark) {
+  .smallNote {
+    color: rgba(255, 255, 255, 0.65);
+  }
+
   .container {
     background: linear-gradient(145deg, #0f1716 0%, #0d1f1e 35%, #0f2625 65%, #112d2b 100%);
   }

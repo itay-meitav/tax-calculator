@@ -41,10 +41,6 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     setIsDark(prev => !prev);
   };
 
-  if (!mounted) {
-    return <>{children}</>;
-  }
-
   return (
     <ThemeContext.Provider value={{ isDark, toggleTheme }}>
       {children}
