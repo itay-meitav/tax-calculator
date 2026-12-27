@@ -1,5 +1,5 @@
 
-type TaxYear = {
+export type TaxYear = {
     taxBrackets: { upperLimit: number, rate: number }[];
     creditsValue: number;
 };
@@ -52,12 +52,14 @@ export const TAXES_2025: TaxYear = {
     creditsValue: 242,
 };
 
+// Amendment 288 to the Income Tax Ordinance (Book of Laws 3511, 31.3.2026), retroactive to 1.1.2026.
+// Not indexed in 2027 either (section 120B(e)).
 export const TAXES_2026: TaxYear = {
     taxBrackets: [
         { upperLimit: 7010, rate: 0.1 },
         { upperLimit: 10060, rate: 0.14 },
-        { upperLimit: 16150, rate: 0.2 },
-        { upperLimit: 22440, rate: 0.31 },
+        { upperLimit: 19000, rate: 0.2 },
+        { upperLimit: 25100, rate: 0.31 },
         { upperLimit: 46690, rate: 0.35 },
         { upperLimit: 60130, rate: 0.47 },
     ],

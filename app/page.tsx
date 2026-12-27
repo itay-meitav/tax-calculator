@@ -8,7 +8,7 @@ import CountUp from 'react-countup';
 import { AiOutlineClose, AiOutlineQuestionCircle } from "react-icons/ai";
 import { useEffect, useRef, useState } from "react";
 import AnimatedContent from "./components/AnimatedContent";
-import { TAXES_2025, calculateReservistPoints, MAX_RESERVIST_POINTS } from './enums'
+import { TAXES_2026, calculateReservistPoints, MAX_RESERVIST_POINTS } from './enums'
 import { calculateTax, google, parseNumber, parseUpperLimit } from "./functions";
 import Footer from "./components/Footer";
 import Navbar from "./components/Navbar";
@@ -105,7 +105,7 @@ export default function Home() {
                 transition={{ duration: 0.4, delay: 0.1 }}
                 className={styles.modalText}
               >
-                <h3>איך ביצענו את החישוב?</h3>
+                <h3>איך ביצענו את החישוב ל-2026?</h3>
                 <div className={styles.modalContent}>
                   <p>
                     הזנתם את הסכום <span className={styles.highlight}>{income ? parseNumber(income) : ''}</span> מה שמעמיד
@@ -120,9 +120,9 @@ export default function Home() {
                     ))}
                   </div>
                   <p className={styles.summary}>
-                    סה״כ מס חודשי: <span className={styles.highlight}>{parseNumber(calculation.monthlyTax2025)}</span>
+                    סה״כ מס חודשי: <span className={styles.highlight}>{parseNumber(calculation.monthlyTax2026)}</span>
                     {' | '}
-                    מס שנתי: <span className={styles.highlight}>{parseNumber(calculation.annualTax2025)}</span>
+                    מס שנתי: <span className={styles.highlight}>{parseNumber(calculation.annualTax2026)}</span>
                   </p>
                 </div>
               </motion.div>
@@ -155,8 +155,8 @@ export default function Home() {
                               טווח ההכנסה החודשית שעליו חל אותו שיעור מס.
                               <br /><br />
                               לדוגמה:<br />
-                              עד 3,049 ₪ → מס 10%<br />
-                              בין 3,050–6,089 ₪ → מס 14%<br />
+                              עד 7,010 ₪ → מס 10%<br />
+                              בין 7,011–10,060 ₪ → מס 14%<br />
                               וכן הלאה.
                             </span>
                           </span>
@@ -167,16 +167,11 @@ export default function Home() {
                     </tr>
                   </thead>
                   <tbody>
-                    {TAXES_2025.taxBrackets.map((x, i) => (
+                    {TAXES_2026.taxBrackets.map((x, i) => (
                       <tr key={i}>
                         <td>{parseNumber(x.upperLimit)}</td>
                         <td>
-                          {i !== TAXES_2025.taxBrackets.length - 1
-                            ? parseNumber(
-                              TAXES_2025.taxBrackets[i + 1].upperLimit -
-                              (x.upperLimit + 1)
-                            )
-                            : "כל שקל נוסף"}
+                          {parseNumber(x.upperLimit - (TAXES_2026.taxBrackets[i - 1]?.upperLimit ?? 0))}
                         </td>
                         <td>{Math.floor(x.rate * 100) + '%'}</td>
                       </tr>
@@ -185,8 +180,8 @@ export default function Home() {
                       <td>
                         מעל{" "}
                         {parseNumber(
-                          TAXES_2025.taxBrackets[
-                            TAXES_2025.taxBrackets.length - 1
+                          TAXES_2026.taxBrackets[
+                            TAXES_2026.taxBrackets.length - 1
                           ].upperLimit
                         )}
                       </td>
@@ -363,7 +358,7 @@ export default function Home() {
               </motion.button>
 
               <div className={styles.differenceSection}>
-                <h2>החיסכון שלכם לעומת 2023</h2>
+                <h2>החיסכון שלכם ב-2026 לעומת 2023</h2>
                 <div className={styles.differenceCards}>
                   <div className={styles.differenceCard}>
                     <span className={styles.differenceLabel}>חודשי</span>
@@ -419,7 +414,7 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className={`${styles.yearCard} ${styles.yearCardHighlight}`}>
+                <div className={styles.yearCard}>
                   <h3>2024-2025</h3>
                   <div className={styles.yearStats}>
                     <div className={styles.stat}>
@@ -447,7 +442,7 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className={styles.yearCard}>
+                <div className={`${styles.yearCard} ${styles.yearCardHighlight}`}>
                   <h3>2026</h3>
                   <div className={styles.yearStats}>
                     <div className={styles.stat}>
@@ -479,7 +474,7 @@ export default function Home() {
                     </div>
                   )}
                   <div className={styles.year2026Disclaimer}>
-                    המידע על 2026 עדיין מחושב לפי מדרגות המס ושווי נקודות הזיכוי של 2024 ו-2025 - נבצע עדכון למחשבון במידה ותתבצע חקיקה חדשה.
+                    מחושב לפי מדרגות המס המעודכנות (תיקון 288 לפקודת מס הכנסה), בתוקף רטרואקטיבי מ-1.1.2026.
                   </div>
                 </div>
               </div>
@@ -761,57 +756,64 @@ export default function Home() {
 
               <AnimatedContent distance={40} delay={0.2}>
                 <div className={styles.taxDataCard}>
-                  <h4>מדרגות מס</h4>
+                  <h4>מדרגות מס (₪ לחודש)</h4>
                   <table className={styles.comparisonTable}>
                     <thead>
                       <tr>
                         <th>מדרגה</th>
                         <th>שיעור</th>
                         <th>2023</th>
-                        <th>2024-2026</th>
+                        <th>2024-2025</th>
+                        <th>2026</th>
                       </tr>
                     </thead>
                     <tbody>
                       <tr>
                         <td>ראשונה</td>
                         <td>10%</td>
-                        <td>עד 6,790 ₪</td>
-                        <td>עד 7,010 ₪</td>
+                        <td>עד 6,790</td>
+                        <td>עד 7,010</td>
+                        <td>עד 7,010</td>
                       </tr>
                       <tr>
                         <td>שנייה</td>
                         <td>14%</td>
-                        <td>עד 9,730 ₪</td>
-                        <td>עד 10,060 ₪</td>
+                        <td>עד 9,730</td>
+                        <td>עד 10,060</td>
+                        <td>עד 10,060</td>
                       </tr>
                       <tr>
                         <td>שלישית</td>
                         <td>20%</td>
-                        <td>עד 15,620 ₪</td>
-                        <td>עד 16,150 ₪</td>
+                        <td>עד 15,620</td>
+                        <td>עד 16,150</td>
+                        <td>עד 19,000</td>
                       </tr>
                       <tr>
                         <td>רביעית</td>
                         <td>31%</td>
-                        <td>עד 21,710 ₪</td>
-                        <td>עד 22,440 ₪</td>
+                        <td>עד 21,710</td>
+                        <td>עד 22,440</td>
+                        <td>עד 25,100</td>
                       </tr>
                       <tr>
                         <td>חמישית</td>
                         <td>35%</td>
-                        <td>עד 45,180 ₪</td>
-                        <td>עד 46,690 ₪</td>
+                        <td>עד 45,180</td>
+                        <td>עד 46,690</td>
+                        <td>עד 46,690</td>
                       </tr>
                       <tr>
                         <td>שישית</td>
                         <td>47%</td>
-                        <td>עד 58,190 ₪</td>
-                        <td>עד 60,130 ₪</td>
+                        <td>עד 58,190</td>
+                        <td>עד 60,130</td>
+                        <td>עד 60,130</td>
                       </tr>
                       <tr>
                         <td>שביעית</td>
                         <td>50%</td>
-                        <td colSpan={2}>מעל התקרה</td>
+                        <td colSpan={3}>מעל התקרה</td>
                       </tr>
                     </tbody>
                   </table>
@@ -827,6 +829,9 @@ export default function Home() {
                     </li>
                     <li>
                       <strong>2024 = 2025:</strong> אין שינוי במדרגות או בשווי נקודת זיכוי
+                    </li>
+                    <li>
+                      <strong>2025 ➡️ 2026:</strong> ריווח מדרגות המס - מדרגת 20% עד 19,000 ₪ (במקום 16,150 ₪) ומדרגת 31% עד 25,100 ₪ (במקום 22,440 ₪). שווי נקודת זיכוי ללא שינוי
                     </li>
                     <li>
                       <strong>2026:</strong> תוספת נקודות זיכוי למשרתי מילואים לוחמים (החלטת ממשלה 3004)
