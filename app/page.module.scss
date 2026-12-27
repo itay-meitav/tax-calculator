@@ -1373,6 +1373,10 @@ $text-light: #5b8282;
     font-size: 1rem;
     margin-bottom: 0.35rem;
   }
+
+  p strong {
+    display: inline;
+  }
   
   p {
     margin: 0;

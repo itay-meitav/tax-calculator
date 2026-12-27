@@ -100,7 +100,7 @@ export default function Home() {
                 <AiOutlineClose size={20} />
               </button>
               <div className={styles.modalText}>
-                <h3>איך ביצענו את החישוב ל-2026?</h3>
+                <h3>איך ביצענו את החישוב ל-2027?</h3>
                 <div className={styles.modalContent}>
                   <p>
                     הזנתם את הסכום <span className={styles.highlight}>{income ? parseNumber(income) : ''}</span> מה שמעמיד
@@ -194,7 +194,7 @@ export default function Home() {
           transition={{ duration: 0.7, ease: SMOOTH_EASE }}
         >
           <h1>מחשבון הפרשי מס</h1>
-          <p className={styles.subtitle}>השוו את המס שלכם בין 2023 ל-2026 וגלו כמה תשלמו פחות</p>
+          <p className={styles.subtitle}>השוו את המס שלכם בין 2023 ל-2027 וגלו כמה תשלמו פחות</p>
           <p className={styles.smallNote}>הנתונים נבדקו לאחרונה ב-{TAX_DATA_CHECKED}</p>
         </motion.div>
 
@@ -298,7 +298,7 @@ export default function Home() {
                   exit={{ opacity: 0, height: 0 }}
                 >
                   <label htmlFor="reservistDays">
-                    ימי מילואים מזכים בשנת 2025
+                    ימי מילואים מזכים בשנת 2026
                   </label>
                   <div className={styles.inputWrapper}>
                     <input
@@ -317,7 +317,7 @@ export default function Home() {
                       ? `זכאות: ${calculateReservistPoints(parseInt(reservistDays) || 0)} נקודות (${parseNumber(calculateReservistPoints(parseInt(reservistDays) || 0) * 242 * 12).replace(' שקלים', '')}₪ בשנה)`
                       : 'מינימום 30 ימים לזכאות'}
                   </span>
-                  <span className={styles.smallNote}>לשנת המס 2027 הזינו את ימי המילואים של 2026, לפי אותן מדרגות.</span>
+                  <span className={styles.smallNote}>להחזר מס על שנת 2026 הזינו את ימי המילואים של 2025, לפי אותן מדרגות.</span>
                 </motion.div>
               )}
               </AnimatePresence>
@@ -347,7 +347,7 @@ export default function Home() {
               </button>
 
               <div className={styles.differenceSection}>
-                <h2>החיסכון שלכם ב-2026 לעומת 2023</h2>
+                <h2>החיסכון שלכם ב-2027 לעומת 2023</h2>
                 <div className={styles.differenceCards}>
                   <div className={styles.differenceCard}>
                     <span className={styles.differenceLabel}>חודשי</span>
@@ -432,7 +432,7 @@ export default function Home() {
                 </div>
 
                 <div className={`${styles.yearCard} ${styles.yearCardHighlight}`}>
-                  <h3>2026</h3>
+                  <h3>2026-2027</h3>
                   <div className={styles.yearStats}>
                     <div className={styles.stat}>
                       <span className={styles.statLabel}>מס חודשי</span>
@@ -463,7 +463,7 @@ export default function Home() {
                     </div>
                   )}
                   <div className={styles.year2026Disclaimer}>
-                    מחושב לפי מדרגות המס המעודכנות (תיקון 288 לפקודת מס הכנסה), בתוקף רטרואקטיבי מ-1.1.2026.
+                    מחושב לפי מדרגות המס שבתוקף מ-1.1.2026 (תיקון 288 לפקודת מס הכנסה). המדרגות זהות ב-2026 וב-2027.
                   </div>
                 </div>
               </div>
@@ -491,7 +491,7 @@ export default function Home() {
                   <h3>החלטת ממשלה מספר 3004</h3>
                 </div>
                 <p>
-                  החל מינואר 2026 נכנסה לתוקף הטבת מס חדשה - נקודות זיכוי לחיילי מילואים <strong>לוחמים</strong> שביצעו מעל 30 ימי שירות בשנת 2025 בצו שגרה או צו 8.
+                  חיילי מילואים <strong>לוחמים</strong> שביצעו לפחות 30 ימי שירות בשנה הקודמת, בצו שגרה או צו 8, זכאים לנקודות זיכוי במס. בשנת המס 2027 הזכאות נקבעת לפי השירות בשנת 2026.
                   המקסימום שאפשר לקבל הוא 4 נקודות 
                   בשווי <strong>11,616 ₪</strong> בשנה (<strong>968 ₪</strong> תשלום פחות מס בחודש).
                 </p>
@@ -504,19 +504,19 @@ export default function Home() {
                 <ul className={styles.eligibilityList}>
                   <li>
                     <span className={styles.bulletIcon}>•</span>
-                    משרתי מילואים <strong>לוחמים</strong> (״מערך מזכה״ בלשון צה״ל, במדרגי פעילות א׳+, א׳ ו-ב׳)
+                    <span>משרתי מילואים <strong>לוחמים</strong> (״מערך מזכה״ בלשון צה״ל, במדרגי פעילות א׳+, א׳ ו-ב׳)</span>
                   </li>
                   <li>
                     <span className={styles.bulletIcon}>•</span>
-                    ביצעו <strong>לפחות 30 ימי שירות</strong> בשנת 2025
+                    <span>ביצעו <strong>לפחות 30 ימי שירות</strong> בשנת 2026 (עבור שנת המס 2027)</span>
                   </li>
                   <li>
                     <span className={styles.bulletIcon}>•</span>
-                    ההטבה חלה על <strong>שכירים ועצמאיים</strong> כאחד
+                    <span>ההטבה חלה על <strong>שכירים ועצמאיים</strong> כאחד</span>
                   </li>
                   <li>
                     <span className={styles.bulletIcon}>•</span>
-                    נפצעתם בשירות וסופחתם לר״מ 2? התקופה נחשבת כימי שמ״פ מזכים
+                    <span>נפצעתם בשירות וסופחתם לר״מ 2? התקופה נחשבת כימי שמ״פ מזכים</span>
                   </li>
                 </ul>
               </div>
@@ -566,7 +566,7 @@ export default function Home() {
                     <span className={styles.stepNumber}>1</span>
                     <div>
                       <strong>שכירים</strong>
-                      <p>לסמן בטופס 101 (חלק ח׳, סעיף 16) כי מדובר במשרת מילואים לוחם + להגיש למעסיק את טופס ״נקודות זיכוי לשנת 2025״</p>
+                      <p>לסמן בטופס 101 (חלק ח׳, סעיף 16) כי מדובר במשרת מילואים לוחם + להגיש למעסיק את אישור נקודות הזיכוי מצה״ל על השירות בשנת 2026</p>
                     </div>
                   </div>
                   <div className={styles.step}>
@@ -600,7 +600,7 @@ export default function Home() {
                 <div className={styles.certificateSteps}>
                   <p>יש להיכנס ל<a href="https://go.idf.il/n0d8d9w4u3" target="_blank" rel="noopener noreferrer">אזור האישי באתר המילואים</a>:</p>
                   <ol>
-                    <li>לחפש את הקובץ ״<strong>נקודות זיכוי לשנת 2025</strong>״</li>
+                    <li>לחפש את קובץ <strong>נקודות הזיכוי</strong> על השירות בשנת 2026. לא מופיע? אפשר לפנות למוקד המילואים, 1111 שלוחה 4</li>
                     <li>להוריד ולהעביר למעסיק</li>
                   </ol>
                   <p className={styles.note}>
@@ -683,14 +683,14 @@ export default function Home() {
             <div className={styles.schemeDetails}>
               <AnimatedContent delay={0.15}>
                 <div className={styles.schemeCard}>
-                  <h4>שנת 2026 - על בסיס שירות 2025</h4>
-                  <p>הזכאות מחושבת לפי מספר ימי שירות המילואים כלוחם שנעשו בשנת 2025 (צו שגרה או צו 8):</p>
+                  <h4>שנת 2027 - על בסיס שירות 2026</h4>
+                  <p>הזכאות מחושבת לפי מספר ימי שירות המילואים כלוחם שנעשו בשנת 2026 (צו שגרה או צו 8):</p>
                   <ul>
                     <li><strong>30-39 ימים:</strong> ½ נקודת זיכוי</li>
                     <li><strong>40-49 ימים:</strong> ¾ נקודת זיכוי</li>
                     <li><strong>50+ ימים:</strong> נקודת זיכוי אחת + ¼ על כל 5 ימים נוספים</li>
                   </ul>
-                  <p>בשנת 2027 יחולו קריטריונים זהים ביחס לימי שמ״פ שבוצעו בשנת 2026.</p>
+                  <p>בשנת המס 2026 חלו קריטריונים זהים, לפי ימי השמ״פ שבוצעו בשנת 2025.</p>
                 </div>
               </AnimatedContent>
 
@@ -740,7 +740,7 @@ export default function Home() {
                         <td>2,820 ₪</td>
                       </tr>
                       <tr className={styles.highlightRow}>
-                        <td>2024-2026</td>
+                        <td>2024-2027</td>
                         <td>242 ₪</td>
                         <td>2,904 ₪</td>
                       </tr>
@@ -759,7 +759,7 @@ export default function Home() {
                         <th>שיעור</th>
                         <th>2023</th>
                         <th>2024-2025</th>
-                        <th>2026</th>
+                        <th>2026-2027</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -832,7 +832,7 @@ export default function Home() {
                       <strong>2026:</strong> תוספת נקודות זיכוי למשרתי מילואים לוחמים (החלטת ממשלה 3004)
                     </li>
                     <li>
-                      <strong>2026 = 2027:</strong> לפי החוק הקיים, המדרגות ושווי נקודת הזיכוי לא יעודכנו גם ב-2027
+                      <strong>2026 = 2027:</strong> אין שינוי במדרגות או בשווי נקודת זיכוי, לפי החוק הקיים
                     </li>
                   </ul>
                 </div>

@@ -41,7 +41,7 @@ export async function POST(request: NextRequest) {
       color: colors[type] || colors.other,
       fields: [
         ...(email ? [{ name: '📧 Email', value: email, inline: true }] : []),
-        { name: '🌐 Source', value: 'Tax Calculator 2023-2026', inline: true },
+        { name: '🌐 Source', value: 'Tax Calculator 2023-2027', inline: true },
       ],
       timestamp: new Date().toISOString(),
       footer: {

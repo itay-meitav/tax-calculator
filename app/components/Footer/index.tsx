@@ -7,7 +7,7 @@ import Link from "next/link";
 import { SITE_URL } from "../../enums";
 import styles from "./styles.module.scss";
 
-const SHARE_TITLE = "מחשבון הפרשי מס 2023 - 2026";
+const SHARE_TITLE = "מחשבון הפרשי מס 2023 - 2027";
 const SHARE_DESCRIPTION = "השוו את המס שלכם בין השנים וגלו כמה תשלמו פחות";
 
 const socialButtons = [
