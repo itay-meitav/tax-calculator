@@ -504,19 +504,19 @@ export default function Home() {
                 <ul className={styles.eligibilityList}>
                   <li>
                     <span className={styles.bulletIcon}>•</span>
-                    משרתי מילואים <strong>לוחמים</strong> (״מערך מזכה״ בלשון צה״ל, במדרגי פעילות א׳+, א׳ ו-ב׳)
+                    <span>משרתי מילואים <strong>לוחמים</strong> (״מערך מזכה״ בלשון צה״ל, במדרגי פעילות א׳+, א׳ ו-ב׳)</span>
                   </li>
                   <li>
                     <span className={styles.bulletIcon}>•</span>
-                    ביצעו <strong>לפחות 30 ימי שירות</strong> בשנת 2025
+                    <span>ביצעו <strong>לפחות 30 ימי שירות</strong> בשנת 2025</span>
                   </li>
                   <li>
                     <span className={styles.bulletIcon}>•</span>
-                    ההטבה חלה על <strong>שכירים ועצמאיים</strong> כאחד
+                    <span>ההטבה חלה על <strong>שכירים ועצמאיים</strong> כאחד</span>
                   </li>
                   <li>
                     <span className={styles.bulletIcon}>•</span>
-                    נפצעתם בשירות וסופחתם לר״מ 2? התקופה נחשבת כימי שמ״פ מזכים
+                    <span>נפצעתם בשירות וסופחתם לר״מ 2? התקופה נחשבת כימי שמ״פ מזכים</span>
                   </li>
                 </ul>
               </div>
